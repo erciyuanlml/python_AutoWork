@@ -1,0 +1,15 @@
+# Deploy Config Example
+# ======================
+# Copy this file, fill in your values, and save as config.yaml.
+# The framework reads this via ConfigLoader(["deploy/configs/config.yaml"]).
+
+defaults:
+  company_name: "YOUR COMPANY NAME"
+  output_folder: "deploy/output"
+
+paths:
+  template_folder: "deploy/templates"
+  input_folder: "deploy/input"
+  output_folder: "deploy/output"
+  archive_folder: "deploy/archive"
+  log_folder: "deploy/logs"

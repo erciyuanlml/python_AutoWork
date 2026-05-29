@@ -1,0 +1,16 @@
+From: sender@acmecorp.example.com
+To: logistics@acmecorp.example.com
+Subject: Shipment Data - ACME-2026-0001
+Date: Thu, 29 May 2026 10:00:00 +0000
+Content-Type: text/html; charset=utf-8
+
+<html><body>
+<h2>Shipment Details</h2>
+<table border="1">
+<tr><th>Reference</th><th>Product</th><th>Qty</th><th>Weight</th></tr>
+<tr><td>ACME-001</td><td>Widget Alpha</td><td>5</td><td>12.5</td></tr>
+<tr><td>ACME-002</td><td>Widget Beta</td><td>3</td><td>8.0</td></tr>
+<tr><td>ACME-003</td><td>Gadget Gamma</td><td>10</td><td>25.3</td></tr>
+</table>
+<p>Notes: Standard delivery, no special handling required.</p>
+</body></html>

@@ -1,0 +1,61 @@
+# Demo Configuration File
+# This is a generic example showing the config structure.
+# Replace with your own business-specific values.
+
+defaults:
+  company_name: "ACME Corp"
+  default_year: 2026
+
+destinations:
+  NYC:
+    name: "New York"
+    code: "NYC"
+    templates:
+      standard: "template_nyc.xlsx"
+      express: "template_nyc_express.xlsx"
+  LHR:
+    name: "London Heathrow"
+    code: "LHR"
+    templates:
+      standard: "template_lhr.xlsx"
+
+templates:
+  invoice:
+    sheet_name: "Sheet1"
+    output_naming: "{code}_{ref}.xlsx"
+    cell_mappings:
+      A1: "{company_name}"
+      B1: "{reference}"
+      C5: "{total}"
+    row_start: 6
+    column_mappings:
+      B: "product_id"
+      C: "description"
+      D: "quantity"
+      E: "price"
+
+field_patterns:
+  date:
+    - "\\d{4}-\\d{2}-\\d{2}"
+    - "\\d{2}/\\d{2}/\\d{4}"
+  reference:
+    - "Ref[\\s:]*([A-Z0-9-]+)"
+
+workflows:
+  invoice_generation:
+    name: "Invoice Generation"
+    steps:
+      - name: "scan_input"
+        description: "Scan input folder for source files"
+      - name: "parse_data"
+        description: "Extract records from input"
+      - name: "fill_template"
+        description: "Generate output via VBS"
+      - name: "archive"
+        description: "Move files to archive"
+
+archive:
+  subdir_naming: "{code}_{date}"
+  subdirs:
+    output: "Output"
+    input: "Input"
